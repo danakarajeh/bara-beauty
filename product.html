@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div style="text-align:center;padding:40px;">
+<div id="productPage"></div>
+<a href="index.html" style="color:#ff66a3">← Back</a>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("product"));
+
+let div = document.getElementById("productPage");
+
+div.innerHTML = `
+<img src="${data.img}" style="width:250px;border-radius:20px;">
+<h2>${data.desc}</h2>
+<p style="color:#ff3385;font-weight:bold">${data.price}</p>
+<p style="margin-top:10px;color:#555">${data.fullDesc}</p>
+`;
+</script>
+
+</body>
+</html>
